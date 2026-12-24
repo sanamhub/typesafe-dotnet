@@ -16,6 +16,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   constructor does, instead of "The API key is empty."
 - The invalid-timeout message now says "at most 24.86 days" instead of the rounded "24 days".
 
+### Security
+
+- `System.Text.Json` floor raised from 10.0.12 to 10.0.16, which fixes two denial of service
+  advisories (GHSA-jhxf-6qff-p2jg, GHSA-mr7c-36pq-2g89). The other `Microsoft.*` and `System.*`
+  floors move to 10.0.16 with it.
+
 ## [0.1.0] - 2026-10-06
 
 First stable release, same surface as the `0.1.0-alpha.1` prerelease. Checked against API
