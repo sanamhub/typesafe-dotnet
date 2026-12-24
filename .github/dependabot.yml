@@ -10,18 +10,33 @@ updates:
     cooldown:
       default-days: 7
     groups:
-      microsoft-extensions:
-        patterns: ["Microsoft.Extensions.*", "Microsoft.Bcl.*"]
-      system:
-        patterns: ["System.*"]
+      # One group: System.* floors Microsoft.Bcl.*, so bumping them apart fails restore.
+      dotnet:
+        patterns: ["Microsoft.Extensions.*", "Microsoft.Bcl.*", "System.*"]
       test:
         patterns: ["xunit.*", "Microsoft.Testing.*"]
+      # Everything else, one pull request for minor and patch releases.
+      minor-and-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      # .NET 10 is the LTS line and 11 is not. Raise these by hand with the next LTS.
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "System.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Microsoft.Bcl.*"
+        update-types: ["version-update:semver-major"]
 
   # The SDK version in global.json.
   - package-ecosystem: dotnet-sdk
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # Stay on the LTS SDK. 10.0 feature bands and patches still arrive.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   # Keeps the pinned action SHAs current.
   - package-ecosystem: github-actions
@@ -31,3 +46,7 @@ updates:
     open-pull-requests-limit: 5
     cooldown:
       default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
